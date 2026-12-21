@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Catálogo de Preços — 70% e 50%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              600: '#be123c',
+              700: '#9f1239',
+              800: '#881337',
+              900: '#4c0519',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen flex flex-col">
+  <!-- Cabeçalho fixo/responsivo -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">
+              Acesso via Link
+            </span>
+            <span id="active-table-badge" class="text-xs font-medium text-stone-500">Tabela 70%</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 mt-1">
+            Catálogo de Preços
+          </h1>
+        </div>
+
+        <!-- Seletor de Tabela (70% / 50%) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200" role="group" aria-label="Selecionar tabela de preços">
+            <button
+              type="button"
+              id="btn-table-70"
+              data-table="70"
+              class="table-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-brand-800 text-white shadow-sm"
+            >
+              70%
+            </button>
+            <button
+              type="button"
+              id="btn-table-50"
+              data-table="50"
+              class="table-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-stone-700 hover:text-stone-900"
+            >
+              50%
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Busca e Filtro por Categoria -->
+      <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar peça..."
+            autocomplete="off"
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-800 focus:bg-white transition"
+          />
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" role="tablist" aria-label="Filtrar por categoria">
+          <button type="button" data-category="Todas" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-stone-900 text-white transition">
+            Todas
+          </button>
+          <button type="button" data-category="Conjuntos" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">
+            Conjuntos
+          </button>
+          <button type="button" data-category="Vestidos" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">
+            Vestidos
+          </button>
+          <button type="button" data-category="Camisas básicas" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">
+            Camisas básicas
+          </button>
+          <button type="button" data-category="Outros" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">
+            Outros
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Barra de resumo -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
+      <p id="results-count" class="font-medium">Exibindo 34 peças</p>
+      <button
+        type="button"
+        id="btn-clear-filters"
+        class="hidden text-brand-800 hover:text-brand-900 font-medium underline underline-offset-4"
+      >
+        Limpar filtros
+      </button>
+    </div>
+
+    <!-- Estado vazio -->
+    <div id="empty-state" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center">
+      <p class="text-base font-semibold text-stone-800">Nenhuma peça encontrada</p>
+      <p class="text-sm text-stone-500 mt-1">Tente outro termo de busca ou selecione outra categoria.</p>
+    </div>
+
+    <!-- Visualização Mobile (Cards) -->
+    <div id="cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:hidden"></div>
+
+    <!-- Visualização Desktop/Tablet (Tabela) -->
+    <div id="table-wrapper" class="hidden md:block bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-800 text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4 font-semibold">Peça</th>
+              <th class="py-3.5 px-4 font-semibold">Categoria</th>
+              <th class="py-3.5 px-4 font-semibold text-right bg-brand-900/40">Pix</th>
+              <th class="py-3.5 px-4 font-semibold text-right">Débito</th>
+              <th class="py-3.5 px-4 font-semibold text-right">Crédito</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-stone-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-4 px-4 sm:px-6 text-xs text-stone-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Catálogo de Preços — Tabelas 70% e 50% (34 peças)</span>
+      <span>Valores em reais (R$) • Não indexado em buscadores</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Base de dados pública (Fase 1) com exatamente os 34 itens fornecidos,
+     * sem valores de custo expostos no código-fonte.
+     */
+    const ITEMS = [
+      { name: 'Conjunto Bicolor', category: 'Conjuntos', p70: { pix: 108.24, debit: 110.44, credit: 112.50 }, p50: { pix: 95.51, debit: 97.45, credit: 99.27 } },
+      { name: 'Paty Short vermelho', category: 'Outros', p70: { pix: 108.24, debit: 110.44, credit: 112.50 }, p50: { pix: 95.51, debit: 97.45, credit: 99.27 } },
+      { name: 'Conjunto Heloísa', category: 'Conjuntos', p70: { pix: 133.74, debit: 136.46, credit: 139.01 }, p50: { pix: 118.01, debit: 120.41, credit: 122.66 } },
+      { name: 'Conjunto Melina', category: 'Conjuntos', p70: { pix: 133.74, debit: 136.46, credit: 139.01 }, p50: { pix: 118.01, debit: 120.41, credit: 122.66 } },
+      { name: 'Paty Short off', category: 'Outros', p70: { pix: 108.24, debit: 110.44, credit: 112.50 }, p50: { pix: 95.51, debit: 97.45, credit: 99.27 } },
+      { name: 'Vestido Bombom', category: 'Vestidos', p70: { pix: 128.88, debit: 131.50, credit: 133.96 }, p50: { pix: 113.72, debit: 116.03, credit: 118.20 } },
+      { name: 'Vestido Helen', category: 'Vestidos', p70: { pix: 128.88, debit: 131.50, credit: 133.96 }, p50: { pix: 113.72, debit: 116.03, credit: 118.20 } },
+      { name: 'Vestido Karen', category: 'Vestidos', p70: { pix: 128.88, debit: 131.50, credit: 133.96 }, p50: { pix: 113.72, debit: 116.03, credit: 118.20 } },
+      { name: 'Vestido Olívia', category: 'Vestidos', p70: { pix: 128.88, debit: 131.50, credit: 133.96 }, p50: { pix: 113.72, debit: 116.03, credit: 118.20 } },
+      { name: 'Conjunto Ketley', category: 'Conjuntos', p70: { pix: 132.28, debit: 134.97, credit: 137.49 }, p50: { pix: 116.72, debit: 119.09, credit: 121.32 } },
+      { name: 'Kiara off-white', category: 'Outros', p70: { pix: 108.48, debit: 110.68, credit: 112.75 }, p50: { pix: 95.72, debit: 97.66, credit: 99.49 } },
+      { name: 'Kiara vermelho', category: 'Outros', p70: { pix: 108.48, debit: 110.68, credit: 112.75 }, p50: { pix: 95.72, debit: 97.66, credit: 99.49 } },
+      { name: 'Vestido RF cód. 09', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 84', category: 'Vestidos', p70: { pix: 132.14, debit: 134.82, credit: 137.35 }, p50: { pix: 116.60, debit: 118.97, credit: 121.19 } },
+      { name: 'Vestido RF cód. 36', category: 'Vestidos', p70: { pix: 132.14, debit: 134.82, credit: 137.35 }, p50: { pix: 116.60, debit: 118.97, credit: 121.19 } },
+      { name: 'Vestido RF cód. 23', category: 'Vestidos', p70: { pix: 174.64, debit: 178.19, credit: 181.52 }, p50: { pix: 154.10, debit: 157.23, credit: 160.17 } },
+      { name: 'Vestido RF cód. 152', category: 'Vestidos', p70: { pix: 174.64, debit: 178.19, credit: 181.52 }, p50: { pix: 154.10, debit: 157.23, credit: 160.17 } },
+      { name: 'Vestido RF cód. 72 – 1', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 72 – 2', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 137', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 163', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 171', category: 'Vestidos', p70: { pix: 132.14, debit: 134.82, credit: 137.35 }, p50: { pix: 116.60, debit: 118.97, credit: 121.19 } },
+      { name: 'Vestido RF cód. 33 – 1', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Vestido RF cód. 33 – 2', category: 'Vestidos', p70: { pix: 98.14, debit: 100.13, credit: 102.01 }, p50: { pix: 86.60, debit: 88.36, credit: 90.01 } },
+      { name: 'Camisa básica 1', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 2', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 3', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 4', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 5', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 6', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 7', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 8', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 9', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+      { name: 'Camisa básica 10', category: 'Camisas básicas', p70: { pix: 89.64, debit: 91.46, credit: 93.17 }, p50: { pix: 79.10, debit: 80.71, credit: 82.22 } },
+    ];
+
+    const state = {
+      table: '70',
+      category: 'Todas',
+      query: '',
+    };
+
+    const formatBRL = (value) =>
+      value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    const normalize = (text) =>
+      text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    function getFilteredItems() {
+      const q = normalize(state.query.trim());
+      return ITEMS.filter((item) => {
+        const matchesCat = state.category === 'Todas' || item.category === state.category;
+        const matchesQuery = !q || normalize(item.name).includes(q) || normalize(item.category).includes(q);
+        return matchesCat && matchesQuery;
+      });
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const items = getFilteredItems();
+      const priceKey = state.table === '70' ? 'p70' : 'p50';
+
+      // Atualiza badge e botões de tabela
+      document.getElementById('active-table-badge').textContent = `Tabela ${state.table}%`;
+      document.querySelectorAll('.table-btn').forEach((btn) => {
+        const isActive = btn.dataset.table === state.table;
+        btn.className = isActive
+          ? 'table-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-brand-800 text-white shadow-sm'
+          : 'table-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-stone-700 hover:text-stone-900';
+      });
+
+      // Atualiza botões de categoria
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const isActive = btn.dataset.category === state.category;
+        btn.className = isActive
+          ? 'cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-stone-900 text-white transition'
+          : 'cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition';
+      });
+
+      // Contador e limpar filtros
+      const hasFilter = state.category !== 'Todas' || state.query.trim() !== '';
+      document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasFilter);
+      document.getElementById('results-count').textContent =
+        items.length === 1 ? 'Exibindo 1 peça' : `Exibindo ${items.length} peças`;
+
+      // Estado vazio
+      const emptyEl = document.getElementById('empty-state');
+      const tableWrapper = document.getElementById('table-wrapper');
+      const cardsContainer = document.getElementById('cards-container');
+
+      if (items.length === 0) {
+        emptyEl.classList.remove('hidden');
+        tableWrapper.classList.add('md:hidden');
+        cardsContainer.innerHTML = '';
+        document.getElementById('table-body').innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      tableWrapper.classList.remove('md:hidden');
+      tableWrapper.classList.add('md:block');
+
+      // Render Tabela (Desktop)
+      const tableBody = document.getElementById('table-body');
+      tableBody.innerHTML = items
+        .map((item) => {
+          const p = item[priceKey];
+          return `
+            <tr class="even:bg-stone-50/70 hover:bg-stone-100/70 transition">
+              <td class="py-3 px-4 font-medium text-stone-900">${escapeHTML(item.name)}</td>
+              <td class="py-3 px-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                  ${escapeHTML(item.category)}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right tabular-nums font-bold text-brand-800 bg-brand-50/60">${formatBRL(p.pix)}</td>
+              <td class="py-3 px-4 text-right tabular-nums text-stone-800">${formatBRL(p.debit)}</td>
+              <td class="py-3 px-4 text-right tabular-nums text-stone-800">${formatBRL(p.credit)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      // Render Cards (Mobile)
+      cardsContainer.innerHTML = items
+        .map((item) => {
+          const p = item[priceKey];
+          return `
+            <article class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold text-stone-900 leading-snug">${escapeHTML(item.name)}</h2>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">
+                    ${escapeHTML(item.category)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="rounded-xl bg-brand-50 border border-brand-100 p-2.5 text-center">
+                  <div class="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Pix</div>
+                  <div class="text-sm font-bold text-brand-900 tabular-nums mt-0.5">${formatBRL(p.pix)}</div>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200 p-2.5 text-center">
+                  <div class="text-[11px] font-medium uppercase tracking-wide text-stone-500">Débito</div>
+                  <div class="text-sm font-semibold text-stone-800 tabular-nums mt-0.5">${formatBRL(p.debit)}</div>
+                </div>
+                <div class="rounded-xl bg-stone-50 border border-stone-200 p-2.5 text-center">
+                  <div class="text-[11px] font-medium uppercase tracking-wide text-stone-500">Crédito</div>
+                  <div class="text-sm font-semibold text-stone-800 tabular-nums mt-0.5">${formatBRL(p.credit)}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Eventos
+    document.querySelectorAll('.table-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.table = btn.dataset.table;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.category;
+        render();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById('btn-clear-filters').addEventListener('click', () => {
+      state.category = 'Todas';
+      state.query = '';
+      document.getElementById('search-input').value = '';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
